@@ -1,6 +1,6 @@
 # Phish or Legit?
 
-**[▶ Play the game: https://phish-or-legit.lovable.app**
+**▶ Play the game: https://phish-or-legit.lovable.app**
 
 After a data breach, scammers flood inboxes with fake "official" follow-up emails.
 Phish or Legit? teaches people to tell the difference, fast.
