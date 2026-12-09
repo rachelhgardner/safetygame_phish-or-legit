@@ -1,0 +1,165 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-butter: var(--butter);
+  --color-mint: var(--mint);
+  --color-bubblegum: var(--bubblegum);
+  --color-grape: var(--grape);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-hand: var(--font-hand);
+}
+
+:root {
+  --radius: 1.5rem;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  /* Whimsical confetti palette */
+  --background: oklch(0.96 0.04 90);
+  --foreground: oklch(0.22 0.05 290);
+
+  --card: oklch(0.995 0.005 90);
+  --card-foreground: oklch(0.22 0.05 290);
+
+  --popover: oklch(0.995 0.005 90);
+  --popover-foreground: oklch(0.22 0.05 290);
+
+  --primary: oklch(0.62 0.22 18);          /* coral */
+  --primary-foreground: oklch(0.99 0.01 90);
+
+  --secondary: oklch(0.92 0.08 90);
+  --secondary-foreground: oklch(0.25 0.05 290);
+
+  --muted: oklch(0.95 0.03 90);
+  --muted-foreground: oklch(0.5 0.04 290);
+
+  --accent: oklch(0.88 0.16 100);          /* butter */
+  --accent-foreground: oklch(0.22 0.05 290);
+
+  --destructive: oklch(0.6 0.24 22);
+  --destructive-foreground: oklch(0.99 0.01 90);
+
+  --success: oklch(0.72 0.18 160);         /* mint */
+  --success-foreground: oklch(0.18 0.05 160);
+
+  --danger: oklch(0.65 0.26 18);           /* hot coral */
+  --danger-foreground: oklch(0.99 0.01 90);
+
+  --butter: oklch(0.9 0.16 95);
+  --mint: oklch(0.82 0.14 165);
+  --bubblegum: oklch(0.78 0.16 0);
+  --grape: oklch(0.62 0.2 300);
+
+  --border: oklch(0.22 0.05 290);          /* chunky black-ish for sticker outlines */
+  --input: oklch(0.88 0.02 90);
+  --ring: oklch(0.62 0.22 18);
+
+  --shadow-pop: 6px 6px 0 0 var(--color-border);
+  --shadow-pop-lg: 10px 10px 0 0 var(--color-border);
+  --shadow-pop-sm: 3px 3px 0 0 var(--color-border);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(circle at 12% 18%, oklch(0.85 0.18 0 / 0.35) 0, transparent 14px),
+      radial-gradient(circle at 88% 12%, oklch(0.82 0.14 165 / 0.4) 0, transparent 18px),
+      radial-gradient(circle at 78% 88%, oklch(0.88 0.16 95 / 0.5) 0, transparent 22px),
+      radial-gradient(circle at 18% 82%, oklch(0.62 0.2 300 / 0.28) 0, transparent 16px),
+      radial-gradient(circle at 50% 50%, oklch(0.85 0.14 200 / 0.25) 0, transparent 20px);
+    background-size: 420px 420px;
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Chunky sticker primitive */
+.sticker {
+  border: 3px solid var(--color-border);
+  box-shadow: var(--shadow-pop);
+}
+.sticker-lg {
+  border: 3px solid var(--color-border);
+  box-shadow: var(--shadow-pop-lg);
+}
+.sticker-sm {
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-pop-sm);
+}
+
+@keyframes stamp-in {
+  0%   { transform: scale(2.4) rotate(-30deg); opacity: 0; }
+  60%  { transform: scale(0.85) rotate(-12deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+}
+.animate-stamp { animation: stamp-in 0.4s cubic-bezier(.34,1.56,.64,1) both; }
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%      { transform: rotate(1.5deg); }
+}
+.animate-wobble { animation: wobble 3s ease-in-out infinite; }
+
+@keyframes bounce-in {
+  0%   { transform: scale(0.6) translateY(20px); opacity: 0; }
+  60%  { transform: scale(1.08) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.animate-bounce-in { animation: bounce-in 0.45s cubic-bezier(.34,1.56,.64,1) both; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.animate-float { animation: float-y 3.5s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
