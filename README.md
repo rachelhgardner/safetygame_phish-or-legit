@@ -8,7 +8,7 @@ Phish or Legit? teaches people to tell the difference, fast.
 <img width="456" height="291" alt="image" src="https://github.com/user-attachments/assets/5bb213ca-1baf-4855-9841-7f31c089ca1f" />
 
 ## How it works
-Players see five realistic example emails and swipe **left for scam** or **right for legit**.
+Players see five realistic example emails and click either **phish** or **legit**.
 After each card, a quick "here's the tell" reveal shows what gave it away.
 
 ## Why I built it
