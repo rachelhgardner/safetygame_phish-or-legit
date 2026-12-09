@@ -1,30 +1,23 @@
 # Phish or Legit?
 
-whimsical game ## 2. "Phish or Legit?" — The Breach Follow-Up Email Sorter
+**[▶ Play the game: https://phish-or-legit.lovable.app**
 
-**Core Mechanic:** Spot the Fake / Binary Classification
-After a data breach, scammers send fake "official" emails pretending to be the company. Players are shown 5 emails (realistic mockups, clearly labeled as examples) and must swipe LEFT (scam) or RIGHT (legit) as fast as possible. Each round ends with a brief "here's the tell" reveal.
+After a data breach, scammers flood inboxes with fake "official" follow-up emails.
+Phish or Legit? teaches people to tell the difference, fast.
 
-**Why It's Fun:**
-Swipe mechanics feel native and satisfying. The "here's the tell" micro-reveal after each card gives a small dopamine hit — like flipping a scratch card. Players feel like detectives, not students.
+<img width="456" height="291" alt="image" src="https://github.com/user-attachments/assets/5bb213ca-1baf-4855-9841-7f31c089ca1f" />
 
-This project was built with [Lovable](https://lovable.dev).
+## How it works
+Players see five realistic example emails and swipe **left for scam** or **right for legit**.
+After each card, a quick "here's the tell" reveal shows what gave it away.
 
-## Build with Lovable
+## Why I built it
+Security awareness training often feels like homework. This game puts players in the
+detective's seat instead: short rounds, instant feedback, and one clear lesson per card.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0da90916-3220-4171-b6ae-09bdff81691c).
+## Part of a series
+This game comes from the Daily Challenges, a series of more than 80 cybersecurity
+games I created for the National Cybersecurity Center and released each weekday
+over four months.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+**Built with:** React, TypeScript, Tailwind CSS · prototyped with Lovable
