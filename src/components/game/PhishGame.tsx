@@ -32,6 +32,23 @@ export function PhishGame() {
     setPhase("reveal");
   };
 
+  // Arrow keys swipe the current card too
+  useEffect(() => {
+    if (phase !== "swipe") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handleSwipe("left");
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleSwipe("right");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, current]);
+
   const handleNext = () => {
     if (index + 1 >= deck.length) setPhase("done");
     else {
@@ -63,7 +80,7 @@ export function PhishGame() {
       <div className="relative h-[34rem] w-full" key={shuffleKey}>
         <AnimatePresence mode="wait">
           {phase === "swipe" && current && (
-            <EmailCard key={current.id} email={current} />
+            <EmailCard key={current.id} email={current} onSwipe={handleSwipe} />
           )}
 
           {phase === "reveal" && current && (
